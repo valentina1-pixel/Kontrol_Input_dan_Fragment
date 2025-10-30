@@ -1,10 +1,6 @@
 package com.example.myapplication
 
-import android.content.Intent
-import android.net.Uri
 import android.os.Bundle
-import android.widget.Button
-import android.widget.TextView
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
@@ -15,22 +11,19 @@ class HomeActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContentView(R.layout.activity_home)
+
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->
             val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
             insets
         }
 
-        val tvWelcomeMessage: TextView = findViewById(R.id.tv_welcome_message)
-        val username = intent.getStringExtra("EXTRA_USERNAME")
-
-        tvWelcomeMessage.text = "Selamat Datang Pengguna, $username!"
-
-        val btnweb: Button = findViewById(R.id.btn_web)
-
-        btnweb.setOnClickListener {
-            val intent = Intent(Intent.ACTION_VIEW, Uri.parse("https://amikom.ac.id"))
-            startActivity(intent)
+        if (savedInstanceState == null) {
+            val fragment = DashboardFragment()
+            supportFragmentManager.beginTransaction()
+                .replace(R.id.fragment_container, fragment)
+                .commit()
         }
     }
 }
+

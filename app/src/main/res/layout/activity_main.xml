@@ -10,17 +10,20 @@
     android:layout_height="match_parent"
     tools:context=".MainActivity">
 
+
     <ImageView
-        android:id="@+id/imageView3"
+        android:id="@+id/imageView"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        tools:srcCompat="@drawable/ic_launcher_background" />
+        app:srcCompat="@drawable/ic_launcher_background" />
+
 
     <TextView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="@string/welcome_massage"
+        android:text="@string/welcome_message"
         android:textColor="@color/purple_amikom"/>
+
 
     <EditText
         android:id="@+id/et_username"
@@ -28,7 +31,8 @@
         android:layout_height="wrap_content"
         android:ems="10"
         android:inputType="textEmailAddress"
-        android:hint="@string/email"/>
+        android:hint="@string/email"
+        />
 
     <EditText
         android:id="@+id/editTextPassword"
@@ -36,14 +40,8 @@
         android:layout_height="wrap_content"
         android:ems="10"
         android:inputType="textPassword"
-        android:hint="@string/password"/>
-
-    <Button
-        android:id="@+id/btn_daftar"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="@string/daftar"
-        android:backgroundTint="@color/purple_amikom"/>
+        android:hint="@string/password"
+        />
 
     <Button
         android:id="@+id/btn_login"
@@ -52,10 +50,16 @@
         android:text="@string/login"
         android:backgroundTint="@color/purple_amikom"/>
 
+    <Button
+        android:id="@+id/btnDaftar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/daftar"
+        android:backgroundTint="@color/purple_amikom"/>
+
     <TextView
         android:id="@+id/textView"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="Belum Punya Akun?" />
-
+        android:text="Belum punya akun?" />
 </LinearLayout>

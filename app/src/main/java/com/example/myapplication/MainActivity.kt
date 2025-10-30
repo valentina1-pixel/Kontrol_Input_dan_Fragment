@@ -9,37 +9,37 @@ import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import com.example.myapplication.RegisterActivity
+import kotlin.math.log
 
 class MainActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContentView(R.layout.activity_main)
-
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->
             val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
             insets
         }
+        Log.d("mainActivity", "Aplikasi Berhasil dijalankan!")
 
-        Log.d("MainActivity", "Aplikasi berhasil dijalankan!")
-
-        val etUsername: EditText = findViewById(R.id.et_username)
-        val btnDaftar: Button = findViewById(R.id.btn_daftar)
+        val et_Username: EditText = findViewById(R.id.et_username)
         val btnLogin: Button = findViewById(R.id.btn_login)
 
-        // Tombol DAFTAR → pindah ke RegisterActivity
+        btnLogin.setOnClickListener {
+            val username = et_Username.text.toString()
+            val intent = Intent(this, HomeActivity::class.java)
+
+            intent.putExtra("EXTRA_USERNAME", username)
+            startActivity(intent)
+        }
+
+        val btnDaftar: Button = findViewById(R.id.btnDaftar)
         btnDaftar.setOnClickListener {
             val intent = Intent(this, RegisterActivity::class.java)
             startActivity(intent)
         }
 
-        // Tombol LOGIN → pindah ke HomeActivity (dengan kirim username)
-        btnLogin.setOnClickListener {
-            val username = etUsername.text.toString()
-            val intent = Intent(this, HomeActivity::class.java)
-            intent.putExtra("EXTRA_USERNAME", username)
-            startActivity(intent)
-        }
     }
 }
